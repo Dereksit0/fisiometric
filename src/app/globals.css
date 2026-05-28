@@ -1,26 +1,140 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ─── Keyframe Animations ─── */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(-18px);
+    opacity: 0.9;
   }
 }
 
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes bounce-arrow {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(10px); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ─── Theme ─── */
+@theme inline {
+  /* Brand palette */
+  --color-brand-gold:       #FFDB01;
+  --color-brand-gold-light: #FFE840;
+  --color-brand-gold-dark:  #CCB000;
+  --color-brand-black:      #000000;
+  --color-brand-dark:       #0A0A0A;
+  --color-brand-dark-2:     #111111;
+  --color-brand-dark-3:     #1A1A1A;
+  --color-brand-cream:      #F8F5EE;
+  --color-brand-cream-2:    #EDE8DC;
+  --color-brand-white:      #FFFFFF;
+  --color-brand-gray:       #9A9A9A;
+
+  /* Typography */
+  --font-sans:  var(--font-inter-var);
+  --font-bebas: var(--font-bebas-neue);
+
+  /* Custom animations */
+  --animate-float:        float 6s ease-in-out infinite;
+  --animate-shimmer:      shimmer 2.5s linear infinite;
+  --animate-pulse-ring:   pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-bounce-arrow: bounce-arrow 2s ease-in-out infinite;
+  --animate-fade-in:      fade-in 0.3s ease-out forwards;
+}
+
+/* ─── Scrollbar ─── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #FFDB01 #000000;
+}
+*::-webkit-scrollbar       { width: 6px; }
+*::-webkit-scrollbar-track { background: #000000; }
+*::-webkit-scrollbar-thumb { background: #FFDB01; border-radius: 3px; }
+
+/* ─── Base ─── */
+html { scroll-behavior: smooth; }
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #0A0A0A;
+  color: #FFFFFF;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Shimmer text ─── */
+.text-shimmer {
+  background: linear-gradient(
+    90deg,
+    #FFDB01 0%,
+    #FFE840 30%,
+    #ffffff 50%,
+    #FFE840 70%,
+    #FFDB01 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 2.5s linear infinite;
+}
+
+/* ─── Glassmorphism dark card ─── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 219, 1, 0.2);
+}
+
+/* ─── Yellow CTA button ─── */
+.btn-gold {
+  background-color: #FFDB01;
+  color: #000000;
+  font-weight: 700;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+}
+
+.btn-gold:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 28px rgba(255, 219, 1, 0.55);
+}
+
+/* ─── Service card hover ─── */
+.service-card {
+  transition: transform 250ms ease, border-color 250ms ease, box-shadow 250ms ease;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 219, 1, 0.8) !important;
+  box-shadow: 0 8px 32px rgba(255, 219, 1, 0.12);
 }
